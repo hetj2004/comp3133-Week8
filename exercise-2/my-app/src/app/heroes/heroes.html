@@ -1,0 +1,24 @@
+<h2>My Heroes</h2>
+
+<ul class="heroes">
+  <li *ngFor="let hero of heroes" (click)="onSelect(hero)">
+    <span class="badge">{{ hero.id }}</span>
+    {{ hero.name | removeSpaces }}
+  </li>
+</ul>
+
+<div *ngIf="selectedHero">
+  <h2>{{ selectedHero.name | removeSpaces }} Details</h2>
+  <div><strong>Id:</strong> {{ selectedHero.id }}</div>
+
+  <div style="margin-top: 10px;">
+    <label for="hero-name"><strong>Name:</strong></label>
+    <input id="hero-name" [(ngModel)]="selectedHero.name" placeholder="name">
+  </div>
+</div>
+
+<hr>
+
+<h3>Custom Directive Example</h3>
+<label for="customInput">Enter text:</label>
+<input id="customInput" type="text" appInputFormat placeholder="type and click outside">
